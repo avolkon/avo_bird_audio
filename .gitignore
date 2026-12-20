@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# PyTorch / model weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+artifacts/
+
+# Kaggle competition data and credentials (not committed)
+data/*
+!data/.gitkeep
+kaggle.json
+*.ogg
+*.wav
+*.flac
+*.mp3
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
