@@ -30,3 +30,6 @@ kaggle.json
 Thumbs.db
 .vscode/
 .idea/
+
+# Kaggle metadata CSVs (raw, not committed; EDA report in Разработка/harness/)
+kaggle_meta/

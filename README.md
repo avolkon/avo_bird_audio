@@ -4,7 +4,7 @@
 
 - Задание: [урок ДЗ № 2](https://practicum.yandex.ru/learn/higher-data-analytics/courses/b70e6dcb-e2d2-4729-a19a-db1bd0605050/sprints/1201680/topics/82fc68bf-a26c-4899-a765-e528b5aef7e0/lessons/a227db6d-f02b-4008-9a36-99ac73d2af29/)
 - Соревнование: [hw2-birds-sound-classification](https://www.kaggle.com/competitions/hw2-birds-sound-classification); [ссылка для присоединения](https://www.kaggle.com/t/e513de0505e34015bd60a3a6c72c7450)
-- Дедлайн: 21 декабря 2026 года
+- Дедлайн: 21 декабря 2026 года, 23:59:59 МСК (закрытие соревнования Kaggle)
 - Оценка: 7 критериев, 30 баллов, из них 4 дополнительных за Private score
 
 ## Структура
@@ -24,7 +24,10 @@
 | `Разработка/ТЗ.txt` | Дословный текст задания |
 | `Разработка/Критерии_оценки.txt` | Дословные критерии оценивания |
 | `Разработка/Харнесс_материалы.md` | Сводка материалов, проверенных фактов и ограничений |
+| `Разработка/ТЗ_Kaggle.txt` | Дословные Overview (Overview, Description, Evaluation) и Rules соревнования Kaggle |
 | `Разработка/harness/01_practicum_lesson_raw.md` | Сырая копия страницы урока |
+| `Разработка/harness/02_kaggle_competition_raw.md` | Сырая копия страниц соревнования Kaggle |
+| `Разработка/harness/03_kaggle_meta_eda.md` | EDA метаданных Kaggle (`train.csv`, `taxonomy.csv`, `sample_submission.csv`) |
 | `Разработка/Открытые_вопросы.md` | Вопросы к заказчику |
 
 Техдизайн, задание на разработку и плейбук будут добавлены после закрытия открытых вопросов.
