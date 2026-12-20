@@ -190,10 +190,14 @@ class LogMelExtractor(nn.Module):
         if wav.dim() == 1:
             wav = wav.unsqueeze(0)
         wav = wav.float()
-        mel = self._power_mel(wav)
-        db = 10.0 * torch.log10(mel.clamp(min=1e-10))
-        db = torch.clamp(db, min=self.db_ref - self.top_db, max=self.db_ref)
-        out = (db - (self.db_ref - self.top_db)) / self.top_db
+        # Log-mel всегда в fp32: внутри autocast(fp16) мощность спектра (|STFT|^2 до ~1.7e5)
+        # переполняет fp16 (max 65504) -> Inf, а 0 * Inf в mel-фильтре -> NaN
+        # (падение Kaggle v1: "Input contains NaN" в evaluate после 1-й эпохи).
+        with torch.autocast(device_type=wav.device.type, enabled=False):
+            mel = self._power_mel(wav.float())
+            db = 10.0 * torch.log10(mel.float().clamp(min=1e-10))
+            db = torch.clamp(db, min=self.db_ref - self.top_db, max=self.db_ref)
+            out = (db - (self.db_ref - self.top_db)) / self.top_db
         return out.unsqueeze(1).float()
 
 

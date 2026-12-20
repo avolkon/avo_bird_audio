@@ -12,6 +12,15 @@ def macro_roc_auc(y_true: np.ndarray, y_pred: np.ndarray,
     y_true = np.asarray(y_true)
     y_pred = np.asarray(y_pred)
     assert y_true.shape == y_pred.shape, (y_true.shape, y_pred.shape)
+    bad = ~np.isfinite(y_pred)
+    if bad.any():
+        rows = np.flatnonzero(bad.any(axis=1))
+        raise ValueError(
+            f"Предсказания содержат NaN/Inf: {int(np.isnan(y_pred).sum())} NaN, "
+            f"{int(np.isinf(y_pred).sum())} Inf, затронуто строк {len(rows)} из {len(y_pred)} "
+            f"(первые индексы: {rows[:10].tolist()}). ROC-AUC не определён; проверьте вход модели "
+            f"(log-mel), loss и веса на NaN/Inf."
+        )
     # ROC-AUC не зависит от порога 0.5: мягкие цели не ожидаются, но бинаризуем на всякий случай
     y_bin = (y_true > 0.5).astype(np.int8) if y_true.dtype.kind == "f" else y_true
     per_class: Dict[str, float] = {}

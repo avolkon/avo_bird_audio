@@ -258,3 +258,24 @@ def test_experiment_presets():
     assert not e0.use_augment and e1.use_augment and not e2.use_augment and e3.use_augment
     assert e2.model == "pretrained" and e2.backbone == "tf_efficientnet_b0.ns_jft_in1k"
     assert e0.fmin == 50.0 and e0.seed == 42 and e0.num_workers == 4
+
+
+def test_logmel_fp16_autocast_no_nan():
+    """Регрессия падения Kaggle v1: evaluate считал log-mel внутри autocast(fp16)."""
+    lm = LogMelExtractor()
+    t = np.arange(CLIP) / SR
+    loud = torch.tensor(0.8 * np.sin(2 * np.pi * 4000 * t), dtype=torch.float32)
+    x = torch.stack([loud, loud * 0.2, torch.zeros(CLIP)])
+    ref = lm(x)
+    with torch.autocast("cpu", dtype=torch.float16):
+        y = lm(x)
+    assert y.dtype == torch.float32
+    assert torch.isfinite(y).all()
+    assert torch.equal(y, ref)
+
+
+def test_macro_roc_auc_nan_guard():
+    y = np.array([[1, 0], [0, 1], [1, 0], [0, 1]])
+    p = np.array([[0.9, 0.1], [0.2, 0.8], [np.nan, 0.3], [0.1, 0.7]])
+    with pytest.raises(ValueError, match="NaN/Inf"):
+        macro_roc_auc(y, p)
